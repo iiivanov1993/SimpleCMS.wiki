@@ -36,11 +36,13 @@ I have built the application using Visual Studio 2015 and the LocalDb is an inst
 The two application share the same .mdf file in order to work with the same LocalDB. Ideally I would have created an SQL Server Express database and set the two projects connect to the database but since it is a simple application I decided to just share the .mdf file.
 In order to share the .mdf file between the two projects I had to hardcode the path of the .mdf file in the connection string of the “NewsApp” project. So here are the two connection strings:
 *“CMS” project’s connection string in Web.config
+
 <connectionStrings>
     <add name="DefaultConnection" connectionString="Data Source=(LocalDb)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\aspnet-CMS-20160508024324.mdf;Initial Catalog=aspnet-CMS-20160508024324;Integrated Security=True" providerName="System.Data.SqlClient" />
   </connectionStrings>
 
 *“NewsApp” project’s connection string in Web.config
+
 <connectionStrings>
     <add name="DefaultConnection" connectionString="Data Source=(LocalDb)\MSSQLLocalDB;AttachDbFilename=******C:\Users\klast\OneDrive\Documents\Visual Studio 2015\Projects\CMS\CMS\App_Data\aspnet-CMS-20160508024324.mdf******;Initial Catalog=aspnet-CMS-20160508024324;Integrated Security=True" providerName="System.Data.SqlClient" />
   </connectionStrings>
